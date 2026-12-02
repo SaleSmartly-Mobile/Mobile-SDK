@@ -6,23 +6,33 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 
 ## Android
 
-- 本次发布 SDK `1.1.1`（2026-11-19，minSdk `23`）。Demo 源码使用 `1.1.1`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
+- 本次发布 SDK `1.1.2`（2026-12-02，minSdk `23`）。Demo 源码使用 `1.1.2`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
 - [Android 接入说明](android/README.md)
 - [Android API 参考](docs/android-api.md)
 - [下载 Demo APK](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/8a57a19f19abe8ee72feb471004217c38ef4ba19/android/demo/salesmartly-chat-android-demo-v1.0.0.apk)
-- [下载 SDK 1.1.1 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/130179239110d014a5e446acffdcc051efa56f52/android/sdk/salesmartly-chatwidget-sdk-v1.1.1.aar)
+- [下载 SDK 1.1.2 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/android/sdk/salesmartly-chatwidget-sdk-v1.1.2.aar)
 - [查看 Android Demo 源码](android/demo/demo-source)
 
 ## iOS
 
-- 本次发布 SDK `1.1.1`（2026-11-19，iOS 15.0+）。Demo 源码使用 `1.1.1`。
+- 本次发布 SDK `1.1.2`（2026-12-02，iOS 15.0+）。Demo 源码使用 `1.1.2`。
 - SDK 不提供默认聊天入口或 Launcher；宿主需使用自定义按钮调用 `SalesmartlyChat.openChat()` 打开聊天
 - [iOS 接入说明](ios/README.md)
 - [CocoaPods 安装](ios/README.md#cocoapods)
 - [iOS API 参考](docs/ios-api.md)
 - SwiftPM 仓库地址：`https://github.com/SaleSmartly-Mobile/Mobile-SDK`
-- [下载 SDK 1.1.1 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/130179239110d014a5e446acffdcc051efa56f52/ios/sdk/salesmartly-chat-ios-sdk-v1.1.1.zip)
+- [下载 SDK 1.1.2 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.zip)
 - [查看 iOS Demo 源码](ios/demo/demo-source)
+
+## 2026-12-02 · 1.1.2 客户端修复
+
+- Android 普通聊天消息中的 `.xyz` 和 `.club` 裸域名可点按打开。
+- Android 和 iOS 的聊前调查、离线留资分别显示对应的默认引导，自定义引导保留换行和空行。
+- Android 和 iOS 在同一访客快速重建 SSE 时短暂等待旧连接完成离线。收到 `3005` 过期通知后重新获取令牌。
+
+SSE 验证覆盖受控网络中的客户端处理。跨设备或迟到离线时的服务端在线状态仍需联测。
+
+[Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/android/sdk/salesmartly-chatwidget-sdk-v1.1.2.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.manifest.json)
 
 ## 2026-11-24 · 1.2.0 发送成功日志修订
 
@@ -129,6 +139,8 @@ android/
     salesmartly-chatwidget-sdk-v1.1.0.manifest.json
     salesmartly-chatwidget-sdk-v1.1.1.aar
     salesmartly-chatwidget-sdk-v1.1.1.manifest.json
+    salesmartly-chatwidget-sdk-v1.1.2.aar
+    salesmartly-chatwidget-sdk-v1.1.2.manifest.json
 ios/
   README.md
   demo/
@@ -154,4 +166,7 @@ ios/
     salesmartly-chat-ios-sdk-v1.1.1.zip
     salesmartly-chat-ios-sdk-v1.1.1.manifest.json
     SalesmartlyChat-1.1.1.podspec
+    salesmartly-chat-ios-sdk-v1.1.2.zip
+    salesmartly-chat-ios-sdk-v1.1.2.manifest.json
+    SalesmartlyChat-1.1.2.podspec
 ```
