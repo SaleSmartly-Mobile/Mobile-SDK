@@ -1,0 +1,21 @@
+{
+  "sdk_version": "1.1.2",
+  "source_branch": "main",
+  "source_commit": "2ac59b00e843555a661020f97f5a60afa8bc6392",
+  "source_state": "clean",
+  "artifact": "salesmartly-chat-ios-sdk-v1.1.2.zip",
+  "size_bytes": 18923628,
+  "sha256": "a7d8fd40cf44268d7a9888f16b7e2691c4f4bb522d7d2960375a03a92b46f8f1",
+  "verification": {
+    "device_release_build": true,
+    "simulator_release_build": true,
+    "architectures": [
+      "ios-arm64",
+      "ios-simulator-arm64",
+      "ios-simulator-x86_64"
+    ],
+    "dsym_uuid_matches": true,
+    "resources_match": true,
+    "consumer_typecheck": true
+  }
+}
