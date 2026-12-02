@@ -55,6 +55,12 @@
 
 公开 Demo APK `1.0.0`（`versionCode` 为 `1`）使用 SDK `1.0.3`，包含 Coil 依赖。Demo 源码使用 SDK `1.1.2`，按第 9 节从源码构建即可运行该版本。验证宿主附件 API 时需接入 `sendAttachment`。
 
+## 1.2.1 App 维护更新
+
+源码 `v1.2.1` 对应 `f10bccecbc4281f0f0bbafce33a4ade5e016ec3b`，保留发送来源与成功日志。包大小 1,837,288 字节，SHA-256 `f4edf8af615929970cf98a63b142778dcf7090d2e513bf17b36664fcb9479a51`。
+
+- [Android AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/android/sdk/salesmartly-chatwidget-sdk-v1.2.1.aar) · [校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/android/sdk/salesmartly-chatwidget-sdk-v1.2.1.manifest.json)
+
 ## 1.2.0 发送成功日志修订
 
 1.2.0 发送成功日志修订于 2026-11-24 发布，覆盖 Socket.IO、普通 HTTP 和 SSE。源码标签为 `v1.2.0-send-log-r1`，从提交 `a8ac6d69b2ce072c0ea09bedfe5950f399b26b59` 构建。

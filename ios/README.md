@@ -71,6 +71,12 @@
 
 > 从 `0.1.1` 升级时，如此前依赖 `SalesmartlyChatHost` 自带 Launcher，需要改为宿主自行提供入口并调用 `SalesmartlyChat.openChat()`。
 
+## 1.2.1 App 维护更新
+
+源码 `v1.2.1` 对应 `ae24479f6d9292016fd1b5ad01224d10f8c885e0`，保留发送来源与成功日志。包大小 18,973,999 字节，SHA-256 `0dd5ab38641ef82fe1d04107ffd71c53498e6e191b4951d42407d8b23781d2ae`。
+
+- [iOS XCFramework ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/ios/sdk/salesmartly-chat-ios-sdk-v1.2.1.zip) · [校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/ios/sdk/salesmartly-chat-ios-sdk-v1.2.1.manifest.json) · [1.2.1 CocoaPods podspec](sdk/SalesmartlyChat-1.2.1.podspec)
+
 ## 1.2.0 发送成功日志修订
 
 1.2.0 发送成功日志修订于 2026-11-24 发布，覆盖 Socket.IO、普通 HTTP 和 SSE。源码标签为 `v1.2.0-send-log-r1`，从提交 `731bd89ba69ab1b46f66ced17e4fba8e43023def` 构建。

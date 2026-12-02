@@ -34,6 +34,15 @@ SSE 验证覆盖受控网络中的客户端处理。跨设备或迟到离线时�
 
 [Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/android/sdk/salesmartly-chatwidget-sdk-v1.1.2.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.manifest.json)
 
+## 2026-12-02 · App 维护线 1.2.1
+
+Android 补齐 `.xyz`、`.club` 裸域名识别。双端按留资场景补齐默认引导，并修复 SSE 客户端销毁重建和凭证过期处理。继续保留 1.2.x 的发送来源和成功日志。
+
+- [Android 1.2.1 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/android/sdk/salesmartly-chatwidget-sdk-v1.2.1.aar) · [校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/android/sdk/salesmartly-chatwidget-sdk-v1.2.1.manifest.json)
+- [iOS 1.2.1 XCFramework ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/ios/sdk/salesmartly-chat-ios-sdk-v1.2.1.zip) · [校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/66c424e3cad7699470b4d8ca8092546f20b2404e/ios/sdk/salesmartly-chat-ios-sdk-v1.2.1.manifest.json) · [CocoaPods podspec](ios/sdk/SalesmartlyChat-1.2.1.podspec)
+
+两端从各自 App 维护分支构建，源码标签为 `v1.2.1`。公开默认接入继续使用 `1.1.2`。
+
 ## 2026-11-24 · 1.2.0 发送成功日志修订
 
 Android 和 iOS SDK 在 Socket.IO、普通 HTTP 和 SSE 发送获得业务成功确认后，通过现有客户端日志入口记录发送统计。同一发送的重复确认和重试不会重复上报。
