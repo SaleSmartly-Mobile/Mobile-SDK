@@ -1,0 +1,14 @@
+{
+  "sdk_version": "1.2.1",
+  "source_branch": "codex-release-android-1-2-0",
+  "source_commit": "f10bccecbc4281f0f0bbafce33a4ade5e016ec3b",
+  "source_state": "clean",
+  "artifact": "salesmartly-chatwidget-sdk-v1.2.1.aar",
+  "size_bytes": 1837288,
+  "sha256": "f4edf8af615929970cf98a63b142778dcf7090d2e513bf17b36664fcb9479a51",
+  "verification": {
+    "unit_tests": 689,
+    "failures": 0,
+    "release_build": true
+  }
+}
