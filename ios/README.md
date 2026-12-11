@@ -1,5 +1,11 @@
 # SaleSmartly Chat iOS SDK
 
+## App 维护版 1.2.2
+
+已登录访客的创建请求会传递咨询人名称以及宿主提供的自定义字段。SaleSmartly App 使用 `projectid` 和 `hkid` 标识当前项目。
+
+- [iOS XCFramework ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/4682b4932706dcac0ece661a1ecc8cfe66a9e25d/ios/sdk/salesmartly-chat-ios-sdk-v1.2.2.zip) · [SHA-256 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/4682b4932706dcac0ece661a1ecc8cfe66a9e25d/ios/sdk/salesmartly-chat-ios-sdk-v1.2.2.manifest.json)
+
 该目录存放 SaleSmartly Chat iOS 原生 SDK 二进制发布包和 Demo 示例工程，不提交 SDK 源码。SDK 提供原生聊天运行时、SwiftUI Host 和 UIKit 容器。
 
 有关方法签名、参数、回调和调用示例，请参阅 [iOS API 参考](../docs/ios-api.md)。

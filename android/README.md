@@ -1,5 +1,11 @@
 # SaleSmartly Chat Android SDK Demo
 
+## App 维护版 1.2.2
+
+已登录访客的创建请求会传递咨询人名称以及宿主提供的自定义字段。SaleSmartly App 使用 `projectid` 和 `hkid` 标识当前项目。
+
+- [Android AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/4682b4932706dcac0ece661a1ecc8cfe66a9e25d/android/sdk/salesmartly-chatwidget-sdk-v1.2.2.aar) · [SHA-256 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/4682b4932706dcac0ece661a1ecc8cfe66a9e25d/android/sdk/salesmartly-chatwidget-sdk-v1.2.2.manifest.json)
+
 该目录提供 SaleSmartly Chat Android 原生 SDK 的 Demo APK 与 Android 接入说明。Demo 使用原生 SDK UI，不通过 WebView 嵌入聊天插件页面。
 
 当前公开维护版本为 `1.1.2`，于 2026-12-02 发布。源码标签 `v1.1.2` 对应提交 `f653f8b39f1814e56b67bef0fb4a25edee3e9f17`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/android/sdk/salesmartly-chatwidget-sdk-v1.1.2.manifest.json)
