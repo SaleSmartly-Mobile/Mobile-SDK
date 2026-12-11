@@ -1,0 +1,15 @@
+{
+  "sdk_version": "1.2.2",
+  "source_branch": "release-consult-fields-v1.2.2",
+  "source_commit": "03a1aa378d5c58aa8b2621fe67047ed8ff90083f",
+  "source_state": "clean",
+  "artifact": "salesmartly-chatwidget-sdk-v1.2.2.aar",
+  "size_bytes": 1838786,
+  "sha256": "35c72752957c0efd8bfb9bb041b99f949e4ea9cc4f0a0fb14db21fcb2e4645d5",
+  "verification": {
+    "unit_tests": 689,
+    "failures": 0,
+    "release_build": true,
+    "authenticated_create_user_http": true
+  }
+}
