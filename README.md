@@ -6,23 +6,35 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 
 ## Android
 
-- 本次发布 SDK `1.1.2`（2026-12-02，minSdk `23`）。Demo 源码使用 `1.1.2`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
+- 本次发布 SDK `1.3.0`（2026-12-17，minSdk `23`）。Demo 源码使用 `1.3.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
 - [Android 接入说明](android/README.md)
 - [Android API 参考](docs/android-api.md)
 - [下载 Demo APK](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/8a57a19f19abe8ee72feb471004217c38ef4ba19/android/demo/salesmartly-chat-android-demo-v1.0.0.apk)
-- [下载 SDK 1.1.2 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/android/sdk/salesmartly-chatwidget-sdk-v1.1.2.aar)
+- [下载 SDK 1.3.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.aar)
 - [查看 Android Demo 源码](android/demo/demo-source)
 
 ## iOS
 
-- 本次发布 SDK `1.1.2`（2026-12-02，iOS 15.0+）。Demo 源码使用 `1.1.2`。
+- 本次发布 SDK `1.3.0`（2026-12-17，iOS 15.0+）。Demo 源码使用 `1.3.0`。
 - SDK 不提供默认聊天入口或 Launcher；宿主需使用自定义按钮调用 `SalesmartlyChat.openChat()` 打开聊天
 - [iOS 接入说明](ios/README.md)
 - [CocoaPods 安装](ios/README.md#cocoapods)
 - [iOS API 参考](docs/ios-api.md)
 - SwiftPM 仓库地址：`https://github.com/SaleSmartly-Mobile/Mobile-SDK`
-- [下载 SDK 1.1.2 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.zip)
+- [下载 SDK 1.3.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.zip)
 - [查看 iOS Demo 源码](ios/demo/demo-source)
+
+## 2026-12-17 · 1.3.0 阿语布局与宿主外观
+
+- 阿拉伯语界面从右向左排列，消息气泡保留发送方和接收方的位置。切换语言时保留草稿和评分。
+- 聊天界面可跟随宿主的明暗外观。已登录访客发起咨询时携带自定义字段。
+- 合入 App 维护线的消息来源和发送成功统计。与 1.1.x 相比，发送请求会附带 `sdk_platform` 和宿主标识 `host_app`。
+
+Android 692 项 JVM 单测及 44 项模拟器测试通过。SDK 和示例 Release/R8 构建、分发 Demo Debug 构建通过，已核对 AAR 和 Demo 内置版本。
+
+iOS SwiftPM 324 项通过、5 项既有失败、9 项跳过。App 宿主下 13 项阿语、方向和文本选择测试，以及 2 项 XCUITest 均通过。扩展宿主测试仍有 4 项既有失败，涉及附件、图片预览和窗口状态。已核验三个架构的 Swift 接入、资源、dSYM 和模拟器 Demo 构建。
+
+[Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.manifest.json)
 
 ## 2026-12-02 · 1.1.2 客户端修复
 
@@ -140,7 +152,9 @@ android/
     salesmartly-chatwidget-sdk-v1.1.1.aar
     salesmartly-chatwidget-sdk-v1.1.1.manifest.json
     salesmartly-chatwidget-sdk-v1.1.2.aar
+    salesmartly-chatwidget-sdk-v1.3.0.aar
     salesmartly-chatwidget-sdk-v1.1.2.manifest.json
+    salesmartly-chatwidget-sdk-v1.3.0.manifest.json
 ios/
   README.md
   demo/
@@ -167,6 +181,9 @@ ios/
     salesmartly-chat-ios-sdk-v1.1.1.manifest.json
     SalesmartlyChat-1.1.1.podspec
     salesmartly-chat-ios-sdk-v1.1.2.zip
+    salesmartly-chat-ios-sdk-v1.3.0.zip
     salesmartly-chat-ios-sdk-v1.1.2.manifest.json
+    salesmartly-chat-ios-sdk-v1.3.0.manifest.json
     SalesmartlyChat-1.1.2.podspec
+    SalesmartlyChat-1.3.0.podspec
 ```

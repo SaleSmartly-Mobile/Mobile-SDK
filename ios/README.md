@@ -4,14 +4,17 @@
 
 有关方法签名、参数、回调和调用示例，请参阅 [iOS API 参考](../docs/ios-api.md)。
 
-## 1.1.x 维护发布
+## 1.3.0 发布
 
-当前公开维护版本为 `1.1.2`，于 2026-12-02 发布。源码标签 `v1.1.2` 对应提交 `2ac59b00e843555a661020f97f5a60afa8bc6392`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.manifest.json)
+当前公开版本为 `1.3.0`，于 2026-12-17 发布。源码标签 `v1.3.0` 对应提交 `9439d1a3e94c30a0b283ad9afd3cc12cdc368b94`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.manifest.json)
 
+- 阿拉伯语界面从右向左排列，消息气泡保留发送方和接收方的位置。切换语言时保留草稿和评分。
+- 聊天界面可跟随宿主的明暗外观。已登录访客发起咨询时携带自定义字段。
+- 合入 App 维护线的消息来源和发送成功统计。与 1.1.x 相比，发送请求会附带 `sdk_platform` 和宿主标识 `host_app`。
 - 聊前调查和离线留资分别显示对应的默认引导，自定义引导支持换行和空行。
 - 同一访客快速重建 SSE 时短暂等待旧连接完成离线。收到 3005 过期通知后重新取令牌。
 
-请通过下方固定提交链接下载 `1.1.2` 并核对 SHA-256。
+请通过下方固定提交链接下载 `1.3.0` 并核对 SHA-256。
 
 `1.1.1` 修复聊前留资和促销卡对邮箱用户名中连续连字符的误判。发送载荷沿用 `1.1.x`，不再自动附加 `sdk_platform` 和宿主 Bundle ID `host_app`。已使用 `1.2.0` 的接入方如需保留这些字段，可继续使用 [1.2.0 固定 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/86d1cf20279209b0feb0e120434870e60a33c367/ios/sdk/salesmartly-chat-ios-sdk-v1.2.0.zip) 和 [1.2.0 固定 podspec](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/eed26d3624451b00c66088cfaf3aa325fb5ba56b/ios/sdk/SalesmartlyChat-1.2.0.podspec)。
 
@@ -60,7 +63,7 @@
 
 2026-09-24 修订中的 Ogg/Opus 语音解码及长按文字消息后拖动选区、仅复制选中文字的能力继续保留。
 
-- [下载 SDK ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.zip)
+- [下载 SDK ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.zip)
 - [查看 Demo 源码](demo/demo-source)
 
 > **入口说明：** SDK 不提供默认外部入口、悬浮按钮或 Launcher。宿主必须自行实现聊天按钮，并在按钮点击事件中调用 `SalesmartlyChat.openChat()` 打开聊天。
@@ -84,20 +87,20 @@
 
 | 字段 | 值 |
 | --- | --- |
-| 文件 | `ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.zip` |
-| 版本 | `1.1.2` |
+| 文件 | `ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.zip` |
+| 版本 | `1.3.0` |
 | 类型 | `XCFramework`（动态 Framework） |
 | 真机架构 | `arm64` |
 | Simulator 架构 | `arm64`、`x86_64` |
 | 最低系统 | iOS 15.0 |
 | 构建类型 | Release |
 | 构建工具 | Xcode 27.1、Swift 6.4 |
-| 文件大小 | `18923628` bytes |
-| SHA-256 | `a7d8fd40cf44268d7a9888f16b7e2691c4f4bb522d7d2960375a03a92b46f8f1` |
+| 文件大小 | `19503000` bytes |
+| SHA-256 | `7680d544a6aed01739930b3ed9f32b1a165d27f2c01ef35ec58bdcb20ca7595e` |
 
-304 项 SwiftPM 测试通过。已从发布 ZIP 解包并验证真机 `arm64` 和模拟器 `arm64`、`x86_64` 的消费编译、dSYM 和资源。分发 Demo 的 `arm64` 模拟器构建通过，内置版本、二进制 UUID 和资源均与发布包匹配。
+SwiftPM 324 项通过、5 项既有失败、9 项跳过。App 宿主下 13 项阿语、方向和文本选择测试，以及 2 项 XCUITest 均通过。扩展宿主测试仍有 4 项既有失败，涉及附件、图片预览和窗口状态。已从发布 ZIP 解包并验证真机 `arm64` 和模拟器 `arm64`、`x86_64` 的消费编译、dSYM 和资源。分发 Demo 的 `arm64` 模拟器构建通过，内置版本、二进制 UUID 和资源均与发布包匹配。
 
-[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/260e3bde828373cdee3bc7113981f38a2b01bd20/ios/sdk/salesmartly-chat-ios-sdk-v1.1.2.manifest.json)
+[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.manifest.json)
 
 ## 安装
 
@@ -105,7 +108,7 @@
 
 1. 在 Xcode 中选择 `File > Add Package Dependencies...`。
 2. 输入仓库地址 `https://github.com/SaleSmartly-Mobile/Mobile-SDK`。
-3. 选择 Commit 依赖规则并填写 `260e3bde828373cdee3bc7113981f38a2b01bd20`，将 `SalesmartlyChat` product 添加到 App Target。该固定提交引用 SDK `1.1.2`。
+3. 选择 Commit 依赖规则并填写 `288681c186a74553b31f9bc5870353eedea99ca2`，将 `SalesmartlyChat` product 添加到 App Target。该固定提交引用 SDK `1.3.0`。
 4. 在 Swift 文件中添加 `import SalesmartlyChat`。
 
 也可以在宿主项目的 `Package.swift` 中声明：
@@ -113,7 +116,7 @@
 ```swift
 .package(
     url: "https://github.com/SaleSmartly-Mobile/Mobile-SDK.git",
-    revision: "260e3bde828373cdee3bc7113981f38a2b01bd20"
+    revision: "288681c186a74553b31f9bc5870353eedea99ca2"
 )
 ```
 
@@ -125,10 +128,10 @@
 
 ### CocoaPods
 
-在 `Podfile` 的 App target 中加入以下依赖，安装 iOS SDK 1.1.2：
+在 `Podfile` 的 App target 中加入以下依赖，安装 iOS SDK 1.3.0：
 
 ```ruby
-pod 'SalesmartlyChat', :podspec => 'https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/745a83cb4283e0d1d61d97c6e7ea45e4419664ab/ios/sdk/SalesmartlyChat-1.1.2.podspec'
+pod 'SalesmartlyChat', :podspec => 'https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/9434802abaaac0ca646828ce64cc820210cb3a20/ios/sdk/SalesmartlyChat-1.3.0.podspec'
 ```
 
 执行 `pod install`，用 Xcode 打开生成的 `.xcworkspace`，在 Swift 文件中添加 `import SalesmartlyChat`。SDK 最低支持 iOS 15.0。
@@ -137,7 +140,7 @@ pod 'SalesmartlyChat', :podspec => 'https://raw.githubusercontent.com/SaleSmartl
 
 ### 手动集成 ZIP
 
-1. 下载并解压 `salesmartly-chat-ios-sdk-v1.1.2.zip`。
+1. 下载并解压 `salesmartly-chat-ios-sdk-v1.3.0.zip`。
 2. 将 `SalesmartlyChat.xcframework` 拖入宿主工程，并勾选 App Target。
 3. 在 `Frameworks, Libraries, and Embedded Content` 中设置为 `Embed & Sign`。
 4. 在 Swift 文件中添加 `import SalesmartlyChat`。
@@ -153,9 +156,9 @@ pod 'SalesmartlyChat', :podspec => 'https://raw.githubusercontent.com/SaleSmartl
 
 用户点击视频预览页的保存按钮时，SDK 通过 Photos 请求 `.addOnly` 授权，仅新增视频，不读取已有照片或视频。本功能无需申请读取图库权限。缺少上述配置时会提示“当前应用未配置相册保存权限”；用户拒绝时会提示前往系统设置允许保存到相册，授权后可再次保存。
 
-## 接入 1.1.2
+## 接入 1.3.0
 
-- **SwiftPM：** 将依赖规则改为 Commit/revision `260e3bde828373cdee3bc7113981f38a2b01bd20`，重新解析依赖并确认 `Package.resolved` 记录该提交，再重新构建。仅刷新缓存或继续锁定旧提交不会获得本次功能。
+- **SwiftPM：** 将依赖规则改为 Commit/revision `288681c186a74553b31f9bc5870353eedea99ca2`，重新解析依赖并确认 `Package.resolved` 记录该提交，再重新构建。仅刷新缓存或继续锁定旧提交不会获得本次功能。
 - **手动集成：** 使用本文新的固定提交下载链接，核对上方 SHA-256，解压并完整替换工程中的 `SalesmartlyChat.xcframework`，保持 `Embed & Sign`。不要复用本地旧 ZIP，也不要只替换内部可执行文件。
 - **CocoaPods：** 使用上方的官方 `:podspec` 地址后，执行 `pod update SalesmartlyChat --no-repo-update` 并提交更新后的锁文件。若继续使用自维护 Pod，由维护方更新完整 XCFramework 的下载地址及 SHA-256，再更新对应依赖。
 - 确认工程只引用一份 SDK。替换后执行 `Product > Clean Build Folder` 再构建；仅当仍加载旧包时，再重置包缓存或清理该工程的 DerivedData。
@@ -318,4 +321,4 @@ SalesmartlyChat.push("onReceiveMessage") { payload in
 
 [查看 Demo 源码](demo/demo-source)
 
-Demo 工程通过 `../../sdk/salesmartly-chat-ios-sdk-v1.1.2.zip` 引入 SDK 二进制包，并使用宿主自定义的 `Open chat` 按钮调用 `SalesmartlyChat.openChat()`，可作为 SwiftPM 本地二进制集成和自定义入口参考。Demo 的 `Info.plist` 已配置 `NSPhotoLibraryAddUsageDescription`。运行 Demo 前请完整克隆本仓库，确保相对路径下的 ZIP 安装包存在。
+Demo 工程通过 `../../sdk/salesmartly-chat-ios-sdk-v1.3.0.zip` 引入 SDK 二进制包，并使用宿主自定义的 `Open chat` 按钮调用 `SalesmartlyChat.openChat()`，可作为 SwiftPM 本地二进制集成和自定义入口参考。Demo 的 `Info.plist` 已配置 `NSPhotoLibraryAddUsageDescription`。运行 Demo 前请完整克隆本仓库，确保相对路径下的 ZIP 安装包存在。

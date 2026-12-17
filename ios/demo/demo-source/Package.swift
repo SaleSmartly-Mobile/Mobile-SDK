@@ -16,7 +16,7 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "SalesmartlyChat",
-            path: "../../sdk/salesmartly-chat-ios-sdk-v1.1.2.zip"
+            path: "../../sdk/salesmartly-chat-ios-sdk-v1.3.0.zip"
         ),
     ]
 )
