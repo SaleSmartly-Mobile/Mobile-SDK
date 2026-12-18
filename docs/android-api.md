@@ -2,6 +2,8 @@
 
 本文适用于 Android SDK **1.0.6**，示例使用 Kotlin。下载 AAR、配置依赖和运行 Demo 请参阅 [Android 接入指南](../android/README.md)。使用 Swift 接入请参阅 [iOS SDK API 参考](ios-api.md)。
 
+> **SDK 1.3.0 的明暗模式**由宿主的夜间配置控制。使用 `SalesmartlyChatHost` 或 `attach(container)` 时，请参阅 [Compose 和 View 明暗模式接入说明](../android/README.md#聊天界面的明暗模式)。Web SDK 的 `setTheme` 命令不适用于原生 SDK。
+
 - [初始化与界面挂载](#初始化与界面挂载)
 - [用户身份与资料](#用户身份与资料)
 - [聊天与界面控制](#聊天与界面控制)
