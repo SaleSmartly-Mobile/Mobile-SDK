@@ -1,0 +1,14 @@
+{
+  "sdk_version": "1.5.0",
+  "source_branch": "main",
+  "source_commit": "b3838d1a82f8030c9917d1f155f5474a8d6615a0",
+  "source_state": "clean",
+  "artifact": "salesmartly-chatwidget-sdk-v1.5.0.aar",
+  "size_bytes": 1961609,
+  "sha256": "2f0dd2542d0ae5bf18f277c4a3c9243dd4d5ad5f57b4b041f15cb321e6477929",
+  "verification": {
+    "unit_tests": 719,
+    "failures": 0,
+    "release_build": true
+  }
+}
