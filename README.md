@@ -6,23 +6,37 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 
 ## Android
 
-- 本次发布 SDK `1.3.0`（2026-12-17，minSdk `23`）。Demo 源码使用 `1.3.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
+- 本次发布 SDK `1.4.0`（2026-12-24，minSdk `23`）。Demo 源码使用 `1.4.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
 - [Android 接入说明](android/README.md)
 - [Android API 参考](docs/android-api.md)
 - [下载 Demo APK](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/8a57a19f19abe8ee72feb471004217c38ef4ba19/android/demo/salesmartly-chat-android-demo-v1.0.0.apk)
-- [下载 SDK 1.3.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.aar)
+- [下载 SDK 1.4.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar)
 - [查看 Android Demo 源码](android/demo/demo-source)
 
 ## iOS
 
-- 本次发布 SDK `1.3.0`（2026-12-17，iOS 15.0+）。Demo 源码使用 `1.3.0`。
+- 本次发布 SDK `1.4.0`（2026-12-24，iOS 15.0+）。Demo 源码使用 `1.4.0`。
 - SDK 不提供默认聊天入口或 Launcher；宿主需使用自定义按钮调用 `SalesmartlyChat.openChat()` 打开聊天
 - [iOS 接入说明](ios/README.md)
 - [CocoaPods 安装](ios/README.md#cocoapods)
 - [iOS API 参考](docs/ios-api.md)
 - SwiftPM 仓库地址：`https://github.com/SaleSmartly-Mobile/Mobile-SDK`
-- [下载 SDK 1.3.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/ios/sdk/salesmartly-chat-ios-sdk-v1.3.0.zip)
+- [下载 SDK 1.4.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/ios/sdk/salesmartly-chat-ios-sdk-v1.4.0.zip)
 - [查看 iOS Demo 源码](ios/demo/demo-source)
+
+## 2026-12-24 · 1.4.0 聊天窗口内平铺渠道
+
+- 当插件启用聊天、选择窗口内展示且关闭插件首页时，访客可以在聊天窗口直接看到 1–7 个渠道。没有可用渠道时显示完整客服卡，超过 7 个时保留原有入口。
+- 默认只在首次打开时展示。白卡实际可见后，展示记录会保存在当前设备上，按 App 和插件区分，切换访客时沿用。也可设置为每次打开聊天都展示。
+- 发送有效文本、手动滚动消息或轻点卡片外部时，渠道收起到顶部。轻点顶部入口可再次展开，点按外部可关闭。支持窄屏、从右到左布局和减少动态效果。
+
+Android 通过 696 项 JVM 单测和 11 项模拟器测试。SDK 与示例应用 Release 构建、R8 处理及分发 Demo Debug 构建通过。已核对 AAR 和 Demo 内的版本及 21 种语言资源。
+
+iOS 通过 328 项 SwiftPM 单测。功能版本在 iOS 模拟器上通过 27 项宿主测试和 10 项界面测试。已从发布 ZIP 解包，核对真机 `arm64` 和模拟器 `arm64`、`x86_64` 的 Swift 类型检查、链接、dSYM 及资源。分发 Demo 的模拟器构建通过，内置版本、二进制 UUID 和资源与发布包一致。
+
+本次交互验证使用模拟器和测试数据，未进行真机或线上渠道联调。
+
+[Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/ios/sdk/salesmartly-chat-ios-sdk-v1.4.0.manifest.json)
 
 ## 2026-12-17 · 1.3.0 阿语布局与宿主外观
 
@@ -153,8 +167,10 @@ android/
     salesmartly-chatwidget-sdk-v1.1.1.manifest.json
     salesmartly-chatwidget-sdk-v1.1.2.aar
     salesmartly-chatwidget-sdk-v1.3.0.aar
+    salesmartly-chatwidget-sdk-v1.4.0.aar
     salesmartly-chatwidget-sdk-v1.1.2.manifest.json
     salesmartly-chatwidget-sdk-v1.3.0.manifest.json
+    salesmartly-chatwidget-sdk-v1.4.0.manifest.json
 ios/
   README.md
   demo/
@@ -182,8 +198,11 @@ ios/
     SalesmartlyChat-1.1.1.podspec
     salesmartly-chat-ios-sdk-v1.1.2.zip
     salesmartly-chat-ios-sdk-v1.3.0.zip
+    salesmartly-chat-ios-sdk-v1.4.0.zip
     salesmartly-chat-ios-sdk-v1.1.2.manifest.json
     salesmartly-chat-ios-sdk-v1.3.0.manifest.json
+    salesmartly-chat-ios-sdk-v1.4.0.manifest.json
     SalesmartlyChat-1.1.2.podspec
     SalesmartlyChat-1.3.0.podspec
+    SalesmartlyChat-1.4.0.podspec
 ```

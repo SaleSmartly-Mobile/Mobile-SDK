@@ -2,7 +2,15 @@
 
 该目录提供 SaleSmartly Chat Android 原生 SDK 的 Demo APK 与 Android 接入说明。Demo 使用原生 SDK UI，不通过 WebView 嵌入聊天插件页面。
 
-当前公开版本为 `1.3.0`，于 2026-12-17 发布。源码标签 `v1.3.0` 对应提交 `3618e2336166b4232ed01e4eb0a2e7ae03877e20`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.manifest.json)
+当前公开版本为 `1.4.0`，于 2026-12-24 发布。源码标签 `v1.4.0` 对应提交 `f495d67e5ac48e620eb8392fcc6272df17d022ca`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.manifest.json)
+
+- 当插件启用聊天、选择窗口内展示且关闭插件首页时，访客可以在聊天窗口直接看到 1–7 个渠道。没有可用渠道时显示完整客服卡，超过 7 个时保留原有入口。
+- 默认只在首次打开时展示。白卡实际可见后，展示记录会保存在当前设备上，按 App 和插件区分，切换访客时沿用。也可设置为每次打开聊天都展示。
+- 发送有效文本、手动滚动消息或轻点卡片外部时，渠道收起到顶部。轻点顶部入口可再次展开，点按外部可关闭。支持窄屏、从右到左布局和减少动态效果。
+
+## 1.3.0 发布
+
+历史版本 `1.3.0`，于 2026-12-17 发布。源码标签 `v1.3.0` 对应提交 `3618e2336166b4232ed01e4eb0a2e7ae03877e20`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.manifest.json)
 
 - 阿拉伯语界面从右向左排列，消息气泡保留发送方和接收方的位置。切换语言时保留草稿和评分。
 - 聊天界面可跟随宿主的明暗外观。已登录访客发起咨询时携带自定义字段。
@@ -56,7 +64,7 @@
 
 此前 `1.0.3` 的首页渠道显示修复继续保留：当渠道配置为聊天窗内展示（`integration_type == "chat"`）时，首页其他渠道入口不再因侧边栏或单图标配置被隐藏，主渠道、渠道排序及入口点击方式保持原有逻辑。
 
-公开 Demo APK `1.0.0`（`versionCode` 为 `1`）使用 SDK `1.0.3`，包含 Coil 依赖。Demo 源码使用 SDK `1.3.0`，按第 9 节从源码构建即可运行该版本。验证宿主附件 API 时需接入 `sendAttachment`。
+公开 Demo APK `1.0.0`（`versionCode` 为 `1`）使用 SDK `1.0.3`，包含 Coil 依赖。Demo 源码使用 SDK `1.4.0`，按第 9 节从源码构建即可运行该版本。验证宿主附件 API 时需接入 `sendAttachment`。
 
 ## 1.2.0 发送成功日志修订
 
@@ -90,26 +98,26 @@ Android 设备下载后如提示禁止安装未知来源应用，请在系统设
 
 ## SDK AAR 下载
 
-[点击下载 SDK AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.aar)
+[点击下载 SDK AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar)
 
 AAR 信息：
 
 | 字段 | 值 |
 | --- | --- |
-| 文件 | `android/sdk/salesmartly-chatwidget-sdk-v1.3.0.aar` |
-| Maven 坐标 | `com.salesmartly:chatwidget-sdk:1.3.0` |
+| 文件 | `android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar` |
+| Maven 坐标 | `com.salesmartly:chatwidget-sdk:1.4.0` |
 | minSdk | `23` |
 | 构建类型 | `release` |
-| 文件大小 | `1863650` bytes |
-| SHA-256 | `047599feeefa25e2d26b8de33d8e6420ba6251ee2ab32a13130b37cadd9010d5` |
+| 文件大小 | `1929116` bytes |
+| SHA-256 | `b06bcf73daace8026e8a7782ca8194a5e88291543a80cfbf9c1d4578f0653670` |
 
-692 项 JVM 单测及 44 项模拟器测试通过。SDK 和示例 Release/R8 构建、分发 Demo Debug 构建通过，已核对 AAR 和 Demo 内置版本。
+696 项 JVM 单测和 11 项 Android 模拟器测试通过。SDK 与示例应用 Release 构建、R8 处理及分发 Demo Debug 构建通过。已核对 AAR 和 Demo 内的版本及 21 种语言资源。本次交互验证使用模拟器和测试数据，未进行真机或线上渠道联调。
 
-[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/288681c186a74553b31f9bc5870353eedea99ca2/android/sdk/salesmartly-chatwidget-sdk-v1.3.0.manifest.json)
+[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.manifest.json)
 
-## 接入 1.3.0
+## 接入 1.4.0
 
-1. 下载上方 SDK AAR，替换宿主 App 使用的旧版 AAR，并将 Gradle 的 `implementation(files(...))` 引用更新为 `salesmartly-chatwidget-sdk-v1.3.0.aar`。
+1. 下载上方 SDK AAR，替换宿主 App 使用的旧版 AAR，并将 Gradle 的 `implementation(files(...))` 引用更新为 `salesmartly-chatwidget-sdk-v1.4.0.aar`。
 2. 保持现有 SDK 初始化、打开聊天及回调代码，并为手动 AAR 接入补充 `io.coil-kt.coil3:coil-compose-core:3.4.0` 与 `io.coil-kt.coil3:coil-network-okhttp:3.4.0`；完整依赖示例见下方。
 3. 核对第 8 节的旧系统写入权限合并结果。重新构建 App，验证视频保存、权限拒绝、附件发送、断网恢复、前后台切换及原有聊天功能，再发布 App 更新。继续引用旧版 AAR 的项目不会自动获得本次功能。
 
@@ -117,11 +125,11 @@ AAR 信息：
 
 ## 1. 添加 SDK 依赖
 
-当前发布仓库直接提供 AAR。宿主 App 的 `compileSdk` 需为 `36` 或更高，最低运行系统仍为 minSdk `23`。下载上方 `salesmartly-chatwidget-sdk-v1.3.0.aar`，放入宿主 App 的 `libs` 目录：
+当前发布仓库直接提供 AAR。宿主 App 的 `compileSdk` 需为 `36` 或更高，最低运行系统仍为 minSdk `23`。下载上方 `salesmartly-chatwidget-sdk-v1.4.0.aar`，放入宿主 App 的 `libs` 目录：
 
 ```kotlin
 dependencies {
-    implementation(files("libs/salesmartly-chatwidget-sdk-v1.3.0.aar"))
+    implementation(files("libs/salesmartly-chatwidget-sdk-v1.4.0.aar"))
 }
 ```
 
@@ -166,11 +174,11 @@ android {
 }
 ```
 
-SDK 工程已声明 Maven 坐标 `com.salesmartly:chatwidget-sdk:1.3.0`。只有该坐标发布到宿主 App 已配置的 Maven 仓库后，才可以改用以下依赖；当前发布仓库不表示该坐标已经公开发布：
+SDK 工程已声明 Maven 坐标 `com.salesmartly:chatwidget-sdk:1.4.0`。只有该坐标发布到宿主 App 已配置的 Maven 仓库后，才可以改用以下依赖；当前发布仓库不表示该坐标已经公开发布：
 
 ```kotlin
 dependencies {
-    implementation("com.salesmartly:chatwidget-sdk:1.3.0")
+    implementation("com.salesmartly:chatwidget-sdk:1.4.0")
 }
 ```
 
@@ -430,7 +438,7 @@ Android 10（API 29）及以上仅通过 MediaStore 写入本应用新建的视�
 ## 9. 运行 Demo 源码
 
 `android/demo/demo-source` 会直接依赖同一仓库中的
-`android/sdk/salesmartly-chatwidget-sdk-v1.3.0.aar`。在 `android/demo/demo-source/local.properties` 中配置
+`android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar`。在 `android/demo/demo-source/local.properties` 中配置
 Android SDK 路径和项目脚本地址：
 
 ```properties
