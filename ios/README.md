@@ -250,6 +250,27 @@ chatViewController.modalPresentationStyle = .overFullScreen
 present(chatViewController, animated: true)
 ```
 
+### 聊天界面的明暗模式
+
+从 SDK `1.3.0` 起，聊天界面默认继承所在页面或窗口的外观。若 App 已跟随系统，按上面的方式挂载即可，无需向 SDK 发送主题命令。切换外观会调整背景、文字和图标的颜色，保留后台配置的品牌主色。
+
+**SwiftUI** 的 `SalesmartlyChatHost` 读取当前环境的 `colorScheme`。如果 App 已设置外观，聊天界面会自动跟随。若聊天在独立的 `sheet` 中展示，可以像下面这样为该展示层指定暗色。
+
+```swift
+SalesmartlyChatHost(runtime: SalesmartlyChat.runtime())
+    .preferredColorScheme(.dark)
+```
+
+传入 `.light` 可指定浅色，传入 `nil` 可取消当前偏好。要在聊天打开时同步切换，请将 App 当前的外观选择传给 [`preferredColorScheme`](https://developer.apple.com/documentation/swiftui/view/preferredcolorscheme%28_%3A%29)。这个设置影响整个展示层，包括同一窗口或弹层中的其他内容。
+
+**UIKit** 的 `SalesmartlyChatViewController` 默认继承宿主外观。若只想让聊天窗口使用暗色，请在上面示例的 `present` 之前设置控制器的 [`overrideUserInterfaceStyle`](https://developer.apple.com/documentation/uikit/uiviewcontroller/overrideuserinterfacestyle)。
+
+```swift
+chatViewController.overrideUserInterfaceStyle = .dark
+```
+
+将该属性设为 `.light` 可指定浅色，设为 `.unspecified` 可恢复继承宿主外观。聊天打开后，更新同一个控制器的属性即可切换，无需重新初始化 SDK 或再次打开聊天。
+
 ## 用户信息
 
 ```swift

@@ -315,6 +315,52 @@ SalesmartlyChat.initialize(
 
 View 宿主同样需要提供自己的入口按钮，并在按钮点击监听中调用 `SalesmartlyChat.openChat()`。
 
+### 聊天界面的明暗模式
+
+从 SDK `1.3.0` 起，聊天界面默认跟随宿主的夜间模式。若 App 已跟随系统，按上面的方式挂载即可，无需向 SDK 发送主题命令。切换外观会调整背景、文字和图标的颜色，保留后台配置的品牌主色。
+
+#### 让聊天跟随 App
+
+将用户选择的外观应用到承载聊天的 Activity。Compose 的 `SalesmartlyChatHost` 和 View 的 `SalesmartlyChat.attach(container)` 都会读取宿主的夜间配置。只替换外层 `MaterialTheme.colorScheme` 不会改变这项配置。
+
+如果承载聊天的页面使用 `AppCompatActivity` 或已接入 `AppCompatDelegate`，并采用 DayNight 主题，可在 App 的外观设置中调用 [`AppCompatDelegate.setDefaultNightMode(...)`](https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate)。该设置影响 App 中使用 AppCompat 的页面。上面 View 示例中的普通 `ComponentActivity` 默认没有接入 AppCompat。
+
+| App 外观 | 传入的值 |
+| --- | --- |
+| 跟随系统 | `AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM` |
+| 浅色 | `AppCompatDelegate.MODE_NIGHT_NO` |
+| 暗色 | `AppCompatDelegate.MODE_NIGHT_YES` |
+
+聊天界面保持挂载时，夜间配置变化会自动更新配色，无需重新初始化或再次调用 `openChat()`。如果[切换夜间模式](https://developer.android.com/develop/ui/views/theming/darktheme)导致 Activity 重建，请按上面的流程将聊天界面挂到新容器。
+
+#### 仅设置 Compose 聊天区域的外观
+
+可以在聊天区域内覆盖 `LocalConfiguration`。以暗色为例，先为上面的 Compose 示例补充以下导入。
+
+```kotlin
+import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
+```
+
+然后在 `if (sdkReady)` 内，用以下代码替换原来的 `SalesmartlyChatHost(...)` 调用。
+
+```kotlin
+CompositionLocalProvider(
+    LocalConfiguration provides Configuration(LocalConfiguration.current).apply {
+        uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            Configuration.UI_MODE_NIGHT_YES
+    }
+) {
+    SalesmartlyChatHost(
+        runtime = SalesmartlyChat.runtime(),
+        modifier = Modifier.fillMaxSize(),
+    )
+}
+```
+
+固定浅色时使用 `Configuration.UI_MODE_NIGHT_NO`。要恢复跟随宿主，直接挂载原来的 `SalesmartlyChatHost`，不再覆盖 `LocalConfiguration`。
+
 ## 5. 设置用户信息
 
 登录用户：

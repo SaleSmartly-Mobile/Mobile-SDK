@@ -2,6 +2,8 @@
 
 本文适用于 iOS SDK 1.0.7，最低支持 iOS 15。接入工程后导入 `SalesmartlyChat`。安装、版本和 Demo 见 [iOS 接入指南](../ios/README.md)。Android 对应接口见 [Android API 参考](android-api.md)。
 
+> **SDK 1.3.0 的明暗模式**由 SwiftUI 环境或 UIKit 控制器的外观决定。使用 `SalesmartlyChatHost` 或 `SalesmartlyChatViewController` 时，请参阅 [SwiftUI 和 UIKit 明暗模式接入说明](../ios/README.md#聊天界面的明暗模式)。Web SDK 的 `setTheme` 命令不适用于原生 SDK。
+
 - [初始化与聊天容器](#初始化与聊天容器)
 - [访客身份与语言](#访客身份与语言)
 - [聊天窗口与消息](#聊天窗口与消息)

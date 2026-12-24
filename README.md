@@ -8,6 +8,7 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 
 - 本次发布 SDK `1.4.0`（2026-12-24，minSdk `23`）。Demo 源码使用 `1.4.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
 - [Android 接入说明](android/README.md)
+- [Android 明暗模式（Compose 和 View）](android/README.md#聊天界面的明暗模式)
 - [Android API 参考](docs/android-api.md)
 - [下载 Demo APK](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/8a57a19f19abe8ee72feb471004217c38ef4ba19/android/demo/salesmartly-chat-android-demo-v1.0.0.apk)
 - [下载 SDK 1.4.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar)
@@ -18,6 +19,7 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 - 本次发布 SDK `1.4.0`（2026-12-24，iOS 15.0+）。Demo 源码使用 `1.4.0`。
 - SDK 不提供默认聊天入口或 Launcher；宿主需使用自定义按钮调用 `SalesmartlyChat.openChat()` 打开聊天
 - [iOS 接入说明](ios/README.md)
+- [iOS 明暗模式（SwiftUI 和 UIKit）](ios/README.md#聊天界面的明暗模式)
 - [CocoaPods 安装](ios/README.md#cocoapods)
 - [iOS API 参考](docs/ios-api.md)
 - SwiftPM 仓库地址：`https://github.com/SaleSmartly-Mobile/Mobile-SDK`
