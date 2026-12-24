@@ -6,23 +6,41 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 
 ## Android
 
-- 本次发布 SDK `1.4.0`（2026-12-24，minSdk `23`）。Demo 源码使用 `1.4.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
+- 本次发布 SDK `1.5.0`（2026-12-24，minSdk `23`）。Demo 源码使用 `1.5.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
 - [Android 接入说明](android/README.md)
 - [Android API 参考](docs/android-api.md)
 - [下载 Demo APK](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/8a57a19f19abe8ee72feb471004217c38ef4ba19/android/demo/salesmartly-chat-android-demo-v1.0.0.apk)
-- [下载 SDK 1.4.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar)
+- [下载 SDK 1.5.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.aar)
 - [查看 Android Demo 源码](android/demo/demo-source)
 
 ## iOS
 
-- 本次发布 SDK `1.4.0`（2026-12-24，iOS 15.0+）。Demo 源码使用 `1.4.0`。
+- 本次发布 SDK `1.5.0`（2026-12-24，iOS 15.0+）。Demo 源码使用 `1.5.0`。
 - SDK 不提供默认聊天入口或 Launcher；宿主需使用自定义按钮调用 `SalesmartlyChat.openChat()` 打开聊天
 - [iOS 接入说明](ios/README.md)
 - [CocoaPods 安装](ios/README.md#cocoapods)
 - [iOS API 参考](docs/ios-api.md)
 - SwiftPM 仓库地址：`https://github.com/SaleSmartly-Mobile/Mobile-SDK`
-- [下载 SDK 1.4.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/ios/sdk/salesmartly-chat-ios-sdk-v1.4.0.zip)
+- [下载 SDK 1.5.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/ios/sdk/salesmartly-chat-ios-sdk-v1.5.0.zip)
 - [查看 iOS Demo 源码](ios/demo/demo-source)
+
+## 2026-12-24 · 1.5.0 闭窗发送文字和附件
+
+用户可以在 App 的反馈页提交说明和附件，无需打开聊天。宿主调用 `sendTextMessageWithoutOpening` 发送非空文字，调用 `sendAttachmentWithoutOpening` 发送单件本地图片、PDF 或已确认脱敏的日志。发送不会打开留资页，也不会改变未读数。原有 `sendAttachment` 仍会打开聊天。
+
+1. 在发送前注册 `onQuickSendResult`。立即拒绝时，回调可能先于发送方法返回。
+2. 用每次调用返回的 `c_m_id` 关联结果。即使文件同名或消息乱序返回，每个标识也只有一次最终结果。
+3. 按 `status` 更新界面。`success` 表示服务端确认了这条消息，`failed` 表示失败或超时，`ignored` 表示发送条件不满足或任务失效。
+
+```json
+{"c_m_id":"e46c6f04-39fb-4dd4-a856-7283acdd31ba","status":"success"}
+```
+
+[Android 接入示例](android/README.md#闭窗发送) · [iOS 接入示例](ios/README.md#闭窗发送)
+
+Android 通过 719 项 JVM 单测，iOS 通过 348 项 SwiftPM 单测。两端发布包均已用于构建分发 Demo 和编译上述示例。发送与回执使用隔离测试数据验证，未向线上会话发送消息。
+
+[Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/ios/sdk/salesmartly-chat-ios-sdk-v1.5.0.manifest.json)
 
 ## 2026-12-24 · 1.4.0 聊天窗口内平铺渠道
 
@@ -168,9 +186,11 @@ android/
     salesmartly-chatwidget-sdk-v1.1.2.aar
     salesmartly-chatwidget-sdk-v1.3.0.aar
     salesmartly-chatwidget-sdk-v1.4.0.aar
+    salesmartly-chatwidget-sdk-v1.5.0.aar
     salesmartly-chatwidget-sdk-v1.1.2.manifest.json
     salesmartly-chatwidget-sdk-v1.3.0.manifest.json
     salesmartly-chatwidget-sdk-v1.4.0.manifest.json
+    salesmartly-chatwidget-sdk-v1.5.0.manifest.json
 ios/
   README.md
   demo/
@@ -199,10 +219,13 @@ ios/
     salesmartly-chat-ios-sdk-v1.1.2.zip
     salesmartly-chat-ios-sdk-v1.3.0.zip
     salesmartly-chat-ios-sdk-v1.4.0.zip
+    salesmartly-chat-ios-sdk-v1.5.0.zip
     salesmartly-chat-ios-sdk-v1.1.2.manifest.json
     salesmartly-chat-ios-sdk-v1.3.0.manifest.json
     salesmartly-chat-ios-sdk-v1.4.0.manifest.json
+    salesmartly-chat-ios-sdk-v1.5.0.manifest.json
     SalesmartlyChat-1.1.2.podspec
     SalesmartlyChat-1.3.0.podspec
     SalesmartlyChat-1.4.0.podspec
+    SalesmartlyChat-1.5.0.podspec
 ```

@@ -2,11 +2,21 @@
 
 该目录提供 SaleSmartly Chat Android 原生 SDK 的 Demo APK 与 Android 接入说明。Demo 使用原生 SDK UI，不通过 WebView 嵌入聊天插件页面。
 
-当前公开版本为 `1.4.0`，于 2026-12-24 发布。源码标签 `v1.4.0` 对应提交 `f495d67e5ac48e620eb8392fcc6272df17d022ca`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.manifest.json)
+## 1.5.0 发布
+
+当前公开版本为 `1.5.0`，于 2026-12-24 发布。源码标签 `v1.5.0` 对应提交 `b3838d1a82f8030c9917d1f155f5474a8d6615a0`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.manifest.json)
+
+使用 `sendTextMessageWithoutOpening` 和 `sendAttachmentWithoutOpening` 在当前会话中发送文字或附件。先监听 `onQuickSendResult`，再按每条消息的 `c_m_id` 处理结果。详见[闭窗发送示例](#闭窗发送)和[API 参考](../docs/android-api.md#闭窗发送)。
+
+## 1.4.0 发布
+
+历史版本 `1.4.0`，于 2026-12-24 发布。源码标签 `v1.4.0` 对应提交 `f495d67e5ac48e620eb8392fcc6272df17d022ca`。[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.manifest.json)
 
 - 当插件启用聊天、选择窗口内展示且关闭插件首页时，访客可以在聊天窗口直接看到 1–7 个渠道。没有可用渠道时显示完整客服卡，超过 7 个时保留原有入口。
 - 默认只在首次打开时展示。白卡实际可见后，展示记录会保存在当前设备上，按 App 和插件区分，切换访客时沿用。也可设置为每次打开聊天都展示。
 - 发送有效文本、手动滚动消息或轻点卡片外部时，渠道收起到顶部。轻点顶部入口可再次展开，点按外部可关闭。支持窄屏、从右到左布局和减少动态效果。
+
+696 项 JVM 单测和 11 项 Android 模拟器测试通过。SDK 与示例应用 Release 构建、R8 处理及分发 Demo Debug 构建通过。已核对 AAR 和 Demo 内的版本及 21 种语言资源。本次交互验证使用模拟器和测试数据，未进行真机或线上渠道联调。
 
 ## 1.3.0 发布
 
@@ -64,7 +74,7 @@
 
 此前 `1.0.3` 的首页渠道显示修复继续保留：当渠道配置为聊天窗内展示（`integration_type == "chat"`）时，首页其他渠道入口不再因侧边栏或单图标配置被隐藏，主渠道、渠道排序及入口点击方式保持原有逻辑。
 
-公开 Demo APK `1.0.0`（`versionCode` 为 `1`）使用 SDK `1.0.3`，包含 Coil 依赖。Demo 源码使用 SDK `1.4.0`，按第 9 节从源码构建即可运行该版本。验证宿主附件 API 时需接入 `sendAttachment`。
+公开 Demo APK `1.0.0`（`versionCode` 为 `1`）使用 SDK `1.0.3`，包含 Coil 依赖。Demo 源码使用 SDK `1.5.0`，按第 9 节从源码构建即可运行该版本。打开聊天发送附件可使用 `sendAttachment`。如需保持窗口关闭，参阅[闭窗发送](#闭窗发送)。
 
 ## 1.2.0 发送成功日志修订
 
@@ -98,26 +108,26 @@ Android 设备下载后如提示禁止安装未知来源应用，请在系统设
 
 ## SDK AAR 下载
 
-[点击下载 SDK AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar)
+[点击下载 SDK AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.aar)
 
 AAR 信息：
 
 | 字段 | 值 |
 | --- | --- |
-| 文件 | `android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar` |
-| Maven 坐标 | `com.salesmartly:chatwidget-sdk:1.4.0` |
+| 文件 | `android/sdk/salesmartly-chatwidget-sdk-v1.5.0.aar` |
+| Maven 坐标 | `com.salesmartly:chatwidget-sdk:1.5.0` |
 | minSdk | `23` |
 | 构建类型 | `release` |
-| 文件大小 | `1929116` bytes |
-| SHA-256 | `b06bcf73daace8026e8a7782ca8194a5e88291543a80cfbf9c1d4578f0653670` |
+| 文件大小 | `1961609` bytes |
+| SHA-256 | `2f0dd2542d0ae5bf18f277c4a3c9243dd4d5ad5f57b4b041f15cb321e6477929` |
 
-696 项 JVM 单测和 11 项 Android 模拟器测试通过。SDK 与示例应用 Release 构建、R8 处理及分发 Demo Debug 构建通过。已核对 AAR 和 Demo 内的版本及 21 种语言资源。本次交互验证使用模拟器和测试数据，未进行真机或线上渠道联调。
+719 项 JVM 单测通过。SDK 与示例应用 Release 构建、R8 处理、分发 Demo Debug 构建及下方 Kotlin 示例编译通过。已核对 AAR 和 Demo 内的版本及 21 种语言资源。功能版本在 Android 模拟器上通过 6 项宿主测试。发送与回执使用隔离测试服务，未做真机实发或线上联调。
 
-[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/26d865e25aa22ed4e4902e5c76906b1633610b57/android/sdk/salesmartly-chatwidget-sdk-v1.4.0.manifest.json)
+[产物校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.manifest.json)
 
-## 接入 1.4.0
+## 接入 1.5.0
 
-1. 下载上方 SDK AAR，替换宿主 App 使用的旧版 AAR，并将 Gradle 的 `implementation(files(...))` 引用更新为 `salesmartly-chatwidget-sdk-v1.4.0.aar`。
+1. 下载上方 SDK AAR，替换宿主 App 使用的旧版 AAR，并将 Gradle 的 `implementation(files(...))` 引用更新为 `salesmartly-chatwidget-sdk-v1.5.0.aar`。
 2. 保持现有 SDK 初始化、打开聊天及回调代码，并为手动 AAR 接入补充 `io.coil-kt.coil3:coil-compose-core:3.4.0` 与 `io.coil-kt.coil3:coil-network-okhttp:3.4.0`；完整依赖示例见下方。
 3. 核对第 8 节的旧系统写入权限合并结果。重新构建 App，验证视频保存、权限拒绝、附件发送、断网恢复、前后台切换及原有聊天功能，再发布 App 更新。继续引用旧版 AAR 的项目不会自动获得本次功能。
 
@@ -125,11 +135,11 @@ AAR 信息：
 
 ## 1. 添加 SDK 依赖
 
-当前发布仓库直接提供 AAR。宿主 App 的 `compileSdk` 需为 `36` 或更高，最低运行系统仍为 minSdk `23`。下载上方 `salesmartly-chatwidget-sdk-v1.4.0.aar`，放入宿主 App 的 `libs` 目录：
+当前发布仓库直接提供 AAR。宿主 App 的 `compileSdk` 需为 `36` 或更高，最低运行系统仍为 minSdk `23`。下载上方 `salesmartly-chatwidget-sdk-v1.5.0.aar`，放入宿主 App 的 `libs` 目录：
 
 ```kotlin
 dependencies {
-    implementation(files("libs/salesmartly-chatwidget-sdk-v1.4.0.aar"))
+    implementation(files("libs/salesmartly-chatwidget-sdk-v1.5.0.aar"))
 }
 ```
 
@@ -174,11 +184,11 @@ android {
 }
 ```
 
-SDK 工程已声明 Maven 坐标 `com.salesmartly:chatwidget-sdk:1.4.0`。只有该坐标发布到宿主 App 已配置的 Maven 仓库后，才可以改用以下依赖；当前发布仓库不表示该坐标已经公开发布：
+SDK 工程已声明 Maven 坐标 `com.salesmartly:chatwidget-sdk:1.5.0`。只有该坐标发布到宿主 App 已配置的 Maven 仓库后，才可以改用以下依赖；当前发布仓库不表示该坐标已经公开发布：
 
 ```kotlin
 dependencies {
-    implementation("com.salesmartly:chatwidget-sdk:1.4.0")
+    implementation("com.salesmartly:chatwidget-sdk:1.5.0")
 }
 ```
 
@@ -385,6 +395,72 @@ SalesmartlyChat.push("onUnRead", SalesmartlyCallback { payload ->
 
 支持的命令包括：`setLoginInfo`、`setUserInfo`、`clearUser`、`chatOpen`、`chatClose`、`setDemo`、`setNotificationStatus`、`trackUrl`、`showCollection`、`showOffline`、`sendTextMessage`、`hideUpload`、`hideCloseIcon`、`openCustomEntry`、`getSidebarHeight`。
 
+## 闭窗发送
+
+例如，用户在反馈页确认提交后，宿主可发送一段非空文字和一份本地 PDF。两条消息独立处理，可能只有一条成功。调用不会打开聊天或留资页，也不会标记已读或改变未读数。原有 `sendAttachment` 仍会打开聊天。
+
+请在访客身份已确认、当前会话可用且允许发送时调用。`onReady` 只表示本地初始化完成。需要先留资或对应附件类型已被隐藏时，闭窗接口不会绕过限制。原生 SDK 仅依据已知会话状态判断，不额外查询 Web 历史会话。如果服务端结束会话而客户端尚未收到通知，SDK 无法提前识别。
+
+### 注册结果监听并发送
+
+用 `SalesmartlyChat.on("onQuickSendResult")` 注册监听。同一事件只保留最后注册的回调。监听应在发送前注册。拒绝结果可能在方法返回前到达，监听器应直接按 `c_m_id` 保存结果，方法返回后再关联界面。并发发送时不要依赖文件名或返回顺序。结果不会补发，重建 SDK 后请重新注册。
+
+先调用一次 `observeQuickSend`，在回调里按标识保存状态。用户确认后调用 `sendConfirmedFeedback`。如只发一条，单独调用对应方法即可。
+
+```kotlin
+import android.net.Uri
+import com.salesmartly.chatwidget.api.SalesmartlyAttachmentType
+import com.salesmartly.chatwidget.api.SalesmartlyChat
+
+/** 每个 SDK 实例注册一次。宿主按 id 保存结果，允许结果先于发送方法返回。 */
+fun observeQuickSend(onResult: (String, String) -> Unit) {
+    SalesmartlyChat.on("onQuickSendResult") { payload ->
+        val id = payload["c_m_id"] as? String ?: return@on
+        val status = payload["status"] as? String ?: return@on
+        onResult(id, status)
+    }
+}
+
+/** 用户确认后调用。文字和 PDF 各发一条，返回两个独立的 id。 */
+fun sendConfirmedFeedback(text: String, pdf: Uri): List<String> {
+    val textId = SalesmartlyChat.sendTextMessageWithoutOpening(text)
+    val pdfId = SalesmartlyChat.sendAttachmentWithoutOpening(
+        pdf, SalesmartlyAttachmentType.File
+    )
+    return listOf(textId, pdfId)
+}
+```
+
+### 选择附件
+
+传入已授权且可读的本地 `content://` 或 `file://` URI。每次只发一件，内容须非空且不超过 **20 MiB**（20,971,520 字节）。扩展名不区分大小写，类型必须与文件匹配。
+
+| 内容 | 扩展名 | `type` |
+| --- | --- | --- |
+| 图片 | `.jpg`、`.jpeg`、`.png` | `SalesmartlyAttachmentType.Image` |
+| 文档 | `.pdf` | `SalesmartlyAttachmentType.File` |
+| 已脱敏的日志 | `.log`、`.txt`、`.zip` | `SalesmartlyAttachmentType.File` |
+
+由宿主完成选择、日志脱敏与用户确认。用户取消时不要调用发送方法。请保留文件和读取权限直到收到结果。SDK 不主动采集日志、不解压，也不读取远程地址。
+
+### 处理 onQuickSendResult
+
+每次调用都返回唯一的字符串标识 `c_m_id`，提交消息时沿用该标识。即使请求被立即拒绝，也会产生一次结果。每个标识只有一个最终结果，事件只含 `c_m_id` 和 `status` 两个字符串。
+
+```json
+{"c_m_id":"e46c6f04-39fb-4dd4-a856-7283acdd31ba","status":"success"}
+```
+
+| `status` | 含义 |
+| --- | --- |
+| `success` | 服务端已确认同一条消息。上传完成或触发 `onSendMessage` 都不足以判定成功，成功也不代表客服已读。 |
+| `failed` | 内容无效、文件读取或上传授权失败、上传或换链失败、发送失败或超时。 |
+| `ignored` | 访客、会话、通道或权限不满足条件，或任务因取消、身份变化、SDK 销毁等原因失效。 |
+
+文件读取、授权、上传和换链合计限时 150 秒。文字和附件从首次提交消息起等待服务端确认，限时 20 秒。重试不会重置时限，重复或迟到的确认不会再次触发结果。超时无法证明消息未送达，请避免自动重复提交。
+
+[查看方法签名和事件说明](../docs/android-api.md#闭窗发送)
+
 ## 7. 常用回调
 
 ```kotlin
@@ -405,7 +481,7 @@ SalesmartlyChat.push("onOpenCustom", SalesmartlyCallback { payload ->
 })
 ```
 
-允许注册的事件名包括：`onUnRead`、`onOverTime`、`onSendMessage`、`onReceiveMessage`、`onOpenChat`、`onCloseChat`、`onOpenCollection`、`onCollectionInfo`、`onHideHumanComponent`、`onQueueAssigned`、`onOpenLine`、`onOpenLineApp`、`onOpenMessenger`、`onOpenEmail`、`onOpenTelegram`、`onOpenWhatsapp`、`onOpenInstagram`、`onOpenTikTok`、`onOpenVKontakte`、`onOpenZalo`、`onOpenWeixin`、`onReady`、`onSetDemo`、`createWhatsappGreeting`、`onOpenCustom`、`setExclusiveLink`。
+允许注册的事件名包括：`onUnRead`、`onOverTime`、`onSendMessage`、`onReceiveMessage`、[`onQuickSendResult`](#处理-onquicksendresult)、`onOpenChat`、`onCloseChat`、`onOpenCollection`、`onCollectionInfo`、`onHideHumanComponent`、`onQueueAssigned`、`onOpenLine`、`onOpenLineApp`、`onOpenMessenger`、`onOpenEmail`、`onOpenTelegram`、`onOpenWhatsapp`、`onOpenInstagram`、`onOpenTikTok`、`onOpenVKontakte`、`onOpenZalo`、`onOpenWeixin`、`onReady`、`onSetDemo`、`createWhatsappGreeting`、`onOpenCustom`、`setExclusiveLink`。
 
 其中 `onOverTime`、`createWhatsappGreeting`、`setExclusiveLink` 当前仅完成事件名注册，核心运行时尚无触发路径。
 
@@ -438,7 +514,7 @@ Android 10（API 29）及以上仅通过 MediaStore 写入本应用新建的视�
 ## 9. 运行 Demo 源码
 
 `android/demo/demo-source` 会直接依赖同一仓库中的
-`android/sdk/salesmartly-chatwidget-sdk-v1.4.0.aar`。在 `android/demo/demo-source/local.properties` 中配置
+`android/sdk/salesmartly-chatwidget-sdk-v1.5.0.aar`。在 `android/demo/demo-source/local.properties` 中配置
 Android SDK 路径和项目脚本地址：
 
 ```properties
