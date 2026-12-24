@@ -1,10 +1,11 @@
 # SaleSmartly Chat iOS SDK API 参考
 
-本文适用于 iOS SDK 1.0.7，最低支持 iOS 15。接入工程后导入 `SalesmartlyChat`。安装、版本和 Demo 见 [iOS 接入指南](../ios/README.md)。Android 对应接口见 [Android API 参考](android-api.md)。
+本文适用于 iOS SDK 1.5.0，最低支持 iOS 15。接入工程后导入 `SalesmartlyChat`。安装、版本和 Demo 见 [iOS 接入指南](../ios/README.md)。Android 对应接口见 [Android API 参考](android-api.md)。
 
 - [初始化与聊天容器](#初始化与聊天容器)
 - [访客身份与语言](#访客身份与语言)
 - [聊天窗口与消息](#聊天窗口与消息)
+- [闭窗发送](#闭窗发送)
 - [留资、通知与入口](#留资通知与入口)
 - [进阶宿主接口](#进阶宿主接口)
 - [事件与错误回调](#事件与错误回调)
@@ -171,6 +172,43 @@ func sendConfirmedFile(_ fileURL: URL) {
 }
 ```
 
+## 闭窗发送
+
+从 1.5.0 起，宿主可直接调用下列 `SalesmartlyChat` 方法。调用保持聊天窗口和未读数不变，不会打开留资页。旧接口 `sendAttachment` 仍会打开聊天并使用自己的 `completion`。
+
+| 方法 | 用途 |
+| --- | --- |
+| `sendTextMessageWithoutOpening(_ text: String) -> String` | 发送至少含一个非空白字符的文字。 |
+| `sendAttachmentWithoutOpening(fileURL: URL, type: SalesmartlyAttachmentType) -> String` | 发送一件用户已确认的本地附件。 |
+
+请在访客身份已确认、当前会话可用且允许发送时调用。`onReady` 只表示本地初始化完成。需要先留资或对应附件类型已被隐藏时，闭窗接口不会绕过限制。原生 SDK 仅依据已知会话状态判断，不额外查询 Web 历史会话。如果服务端结束会话而客户端尚未收到通知，SDK 无法提前识别。
+
+传入已授权且可读的本地文件 URL。每次只发一件，内容须非空且不超过 **20 MiB**（20,971,520 字节）。扩展名不区分大小写，类型必须与文件匹配。
+
+| 内容 | 扩展名 | `type` |
+| --- | --- | --- |
+| 图片 | `.jpg`、`.jpeg`、`.png` | `.image` |
+| 文档 | `.pdf` | `.file` |
+| 已脱敏的日志 | `.log`、`.txt`、`.zip` | `.file` |
+
+由宿主完成选择、日志脱敏与用户确认。用户取消时不要调用发送方法。请保留文件和读取权限直到收到结果。SDK 不主动采集日志、不解压，也不读取远程地址。
+
+### onQuickSendResult
+
+在主 actor 上调用发送方法。用 `SalesmartlyChat.push("onQuickSendResult")` 注册监听。重复注册会追加回调。监听应在发送前注册。拒绝结果可能在方法返回前到达，监听器应直接按 `c_m_id` 保存结果，方法返回后再关联界面。并发发送时不要依赖文件名或返回顺序。结果不会补发，重建 SDK 后请重新注册。
+
+每次调用都返回唯一的字符串标识 `c_m_id`，提交消息时沿用该标识。即使请求被立即拒绝，也会产生一次结果。每个标识只有一个最终结果，事件只含 `c_m_id` 和 `status` 两个字符串。
+
+| `status` | 含义 |
+| --- | --- |
+| `success` | 服务端已确认同一条消息。上传完成或触发 `onSendMessage` 都不足以判定成功，成功也不代表客服已读。 |
+| `failed` | 内容无效、文件读取或上传授权失败、上传或换链失败、发送失败或超时。 |
+| `ignored` | 访客、会话、通道或权限不满足条件，或任务因取消、身份变化、SDK 销毁等原因失效。 |
+
+文件读取、授权、上传和换链合计限时 150 秒。文字和附件从首次提交消息起等待服务端确认，限时 20 秒。重试不会重置时限，重复或迟到的确认不会再次触发结果。超时无法证明消息未送达，请避免自动重复提交。
+
+[查看 Swift 监听和发送示例](../ios/README.md#闭窗发送)
+
 ## 留资、通知与入口
 
 | 签名 | 行为 |
@@ -229,7 +267,8 @@ func registerChatEvents() {
 | `onError` | SDK 初始化、会话或操作故障，字段见下文。 |
 | `onOpenChat`、`onCloseChat` | 聊天窗口打开或关闭，回调为空字典。 |
 | `onUnRead` | 未读数变化，字段为 `num: Int` 和 `list: [ChatMessage]`。消息可通过 `mid`、`msgType`、`message` 等属性读取。 |
-| `onSendMessage` | 发送事件，字段为 `mid: String`、`msg_type: String`、`message: String`。程序发送文本时可在服务端确认前触发，附件最终结果以附件方法的 `completion` 为准。 |
+| [`onQuickSendResult`](#onquicksendresult) | 仅用于两种闭窗发送方法。按 `c_m_id` 返回一次最终 `status`，取值为 `success`、`failed` 或 `ignored`。 |
+| `onSendMessage` | 发送事件，字段为 `mid: String`、`msg_type: String`、`message: String`。程序发送文本时可在服务端确认前触发，旧接口 `sendAttachment` 的最终结果以它的 `completion` 为准。 |
 | `onReceiveMessage` | 接收消息，字段为 `mid: String`、`msg_type: String`、`message: String`、`quote_chat: String`。 |
 | `onOpenCollection` | 调用普通留资的打开方法时触发，字段为 `show: Bool`，值为 `true`。 |
 | `onCollectionInfo` | 表单提交后触发，包含已提交的字段及 `type: String`（普通留资为 `survey`，离线留资为 `offline`）。 |
@@ -251,7 +290,7 @@ func registerChatEvents() {
 | `native_error_code` | `String?` | 可用时提供 Foundation 网络错误域和数字错误码。 |
 | `http_status` | `Int?` | 可用时提供 HTTP 状态码。 |
 
-尚未恢复的初始化或会话故障会回放给晚注册的 `onError` 监听。取消的操作不会作为 `onError` 上报，取消附件任务则通过该次附件的 `completion` 返回失败结果。
+尚未恢复的初始化或会话故障会回放给晚注册的 `onError` 监听。取消的操作不会作为 `onError` 上报，旧接口 `sendAttachment` 的取消结果通过该次附件的 `completion` 返回。
 
 ## 命令方式
 
@@ -269,4 +308,4 @@ func registerChatEvents() {
 | `getSidebarHeight` | `SalesmartlySidebarHeightCallback`，即 `(Int) -> Void`。 |
 | `createWhatsappGreeting` | `SalesmartlyWhatsappGreetingCallback`，即 `(String) -> String?`。 |
 
-iOS 1.0.7 的命令调用接收命令名和可选参数。原生接口未提供 Web SDK 的三参数状态回调，也未提供同名的 `setInputText`、`onDestroy` 命令。可用 [事件监听](#事件与错误回调) 订阅窗口、消息和留资等事件。附件发送使用带 `completion` 的原生方法。
+iOS 的命令调用接收命令名和可选参数。原生接口未提供 Web SDK 的三参数状态回调，也未提供同名的 `setInputText`、`onDestroy` 命令。可用 [事件监听](#事件与错误回调) 订阅窗口、消息和留资等事件。要打开聊天并发送附件，使用带 `completion` 的 `sendAttachment`。闭窗发送请直接调用[原生方法](#闭窗发送)。

@@ -1,11 +1,12 @@
 # SaleSmartly Chat Android SDK API 参考
 
-本文适用于 Android SDK **1.0.6**，示例使用 Kotlin。下载 AAR、配置依赖和运行 Demo 请参阅 [Android 接入指南](../android/README.md)。使用 Swift 接入请参阅 [iOS SDK API 参考](ios-api.md)。
+本文适用于 Android SDK **1.5.0**，示例使用 Kotlin。下载 AAR、配置依赖和运行 Demo 请参阅 [Android 接入指南](../android/README.md)。使用 Swift 接入请参阅 [iOS SDK API 参考](ios-api.md)。
 
 - [初始化与界面挂载](#初始化与界面挂载)
 - [用户身份与资料](#用户身份与资料)
 - [聊天与界面控制](#聊天与界面控制)
 - [发送消息](#发送消息)
+- [闭窗发送](#闭窗发送)
 - [事件与错误](#事件与错误)
 - [Web 兼容命令](#web-兼容命令)
 - [旧版根包入口](#旧版根包入口)
@@ -181,6 +182,43 @@ fun sendConfirmedImage(uri: Uri, onResult: (Boolean) -> Unit) {
 }
 ```
 
+## 闭窗发送
+
+从 1.5.0 起，宿主可直接调用下列 `SalesmartlyChat` 方法。调用保持聊天窗口和未读数不变，不会打开留资页。旧接口 `sendAttachment` 仍会打开聊天并使用自己的 `completion`。
+
+| 方法 | 用途 |
+| --- | --- |
+| `sendTextMessageWithoutOpening(text: String): String` | 发送至少含一个非空白字符的文字。 |
+| `sendAttachmentWithoutOpening(uri: Uri, type: SalesmartlyAttachmentType): String` | 发送一件用户已确认的本地附件。 |
+
+请在访客身份已确认、当前会话可用且允许发送时调用。`onReady` 只表示本地初始化完成。需要先留资或对应附件类型已被隐藏时，闭窗接口不会绕过限制。原生 SDK 仅依据已知会话状态判断，不额外查询 Web 历史会话。如果服务端结束会话而客户端尚未收到通知，SDK 无法提前识别。
+
+传入已授权且可读的本地 `content://` 或 `file://` URI。每次只发一件，内容须非空且不超过 **20 MiB**（20,971,520 字节）。扩展名不区分大小写，类型必须与文件匹配。
+
+| 内容 | 扩展名 | `type` |
+| --- | --- | --- |
+| 图片 | `.jpg`、`.jpeg`、`.png` | `SalesmartlyAttachmentType.Image` |
+| 文档 | `.pdf` | `SalesmartlyAttachmentType.File` |
+| 已脱敏的日志 | `.log`、`.txt`、`.zip` | `SalesmartlyAttachmentType.File` |
+
+由宿主完成选择、日志脱敏与用户确认。用户取消时不要调用发送方法。请保留文件和读取权限直到收到结果。SDK 不主动采集日志、不解压，也不读取远程地址。
+
+### onQuickSendResult
+
+用 `SalesmartlyChat.on("onQuickSendResult")` 注册监听。同一事件只保留最后注册的回调。监听应在发送前注册。拒绝结果可能在方法返回前到达，监听器应直接按 `c_m_id` 保存结果，方法返回后再关联界面。并发发送时不要依赖文件名或返回顺序。结果不会补发，重建 SDK 后请重新注册。
+
+每次调用都返回唯一的字符串标识 `c_m_id`，提交消息时沿用该标识。即使请求被立即拒绝，也会产生一次结果。每个标识只有一个最终结果，事件只含 `c_m_id` 和 `status` 两个字符串。
+
+| `status` | 含义 |
+| --- | --- |
+| `success` | 服务端已确认同一条消息。上传完成或触发 `onSendMessage` 都不足以判定成功，成功也不代表客服已读。 |
+| `failed` | 内容无效、文件读取或上传授权失败、上传或换链失败、发送失败或超时。 |
+| `ignored` | 访客、会话、通道或权限不满足条件，或任务因取消、身份变化、SDK 销毁等原因失效。 |
+
+文件读取、授权、上传和换链合计限时 150 秒。文字和附件从首次提交消息起等待服务端确认，限时 20 秒。重试不会重置时限，重复或迟到的确认不会再次触发结果。超时无法证明消息未送达，请避免自动重复提交。
+
+[查看 Kotlin 监听和发送示例](../android/README.md#闭窗发送)
+
 ## 事件与错误
 
 `on(eventName: String, callback: SalesmartlyCallback)` 注册 SDK 事件。回调签名为 `onEvent(payload: Map<String, Any?>)`。可以在初始化前注册。每个事件名只保留最后注册的回调。SDK 会向晚注册的监听器补发已保存的 `onReady` 或尚未恢复的初始化、会话错误；发生这类错误后不会补发旧的 `onReady`。更新宿主 UI 时应遵守 Android 的主线程要求。
@@ -201,6 +239,7 @@ fun registerUnreadListener(onCount: (Int) -> Unit) {
 | `onError` | 初始化、会话或操作失败。字段见 [错误数据](#错误数据)。 |
 | `onOpenChat`、`onCloseChat` | 打开、关闭聊天窗口。数据为空 Map。 |
 | `onUnRead` | 未读数变化。包含 `num: Int` 和 `list: List<Map<String, Any?>>`。 |
+| [`onQuickSendResult`](#onquicksendresult) | 仅用于两种闭窗发送方法。按 `c_m_id` 返回一次最终 `status`，取值为 `success`、`failed` 或 `ignored`。 |
 | `onSendMessage` | 访客消息进入发送流程。包含 `mid`、`msg_type`、`message`、`c_m_id`，部分消息附带 `type`，均为字符串。发送事件可能早于服务端确认。 |
 | `onReceiveMessage` | 收到消息或流式消息更新。包含 `mid`、`msg_type`、`message`，均为字符串。 |
 | `onOpenCollection` | 调用 `showCollection` 时包含 `show: Boolean`。业务流程打开留资时包含 `type: String`，值为 `"survey"` 或 `"offline"`。 |
@@ -244,7 +283,7 @@ fun registerUnreadListener(onCount: (Int) -> Unit) {
 | `openCustomEntry` | 入口 ID 字符串，也可传入包含 `id` 的 Map。 |
 | `getSidebarHeight` | `(Int) -> Unit`。 |
 
-Android 的 `push` 只接收命令名与可选参数。Web SDK 的第三参数状态回调不适用于 Android；1.0.6 也不支持 `setInputText` 和 `onDestroy` 命令。附件发送使用原生 `sendAttachment` 的专用完成回调。
+Android 的 `push` 只接收命令名与可选参数。Web SDK 的第三参数状态回调不适用于 Android；当前版本也不支持 `setInputText` 和 `onDestroy` 命令。打开聊天发送附件时使用 `sendAttachment` 的专用完成回调。闭窗发送请直接调用[原生方法](#闭窗发送)。
 
 ```kotlin
 import com.salesmartly.chatwidget.api.SalesmartlyCallback
@@ -267,4 +306,5 @@ AAR 也提供 `com.salesmartly.chatwidget.SalesmartlyChat`。已经使用根包�
 | 初始化配置 | 使用根包的 `SalesmartlyConfig` 与 `SalesmartlySetting`。根包的 `mode`、`initMobileScreen`、`flowId`、`flowRef`、`r_o_url` 是可空字符串，`overTime` 为 `Long?`。`positionHorizontal` 使用 `SalesmartlyPositionHorizontal`，其 `mobile` 和 `desktop` 均为可空字符串。 |
 | 隐藏上传与演示数据 | `hideUpload(types: Set<String>)`、`setDemo(payload: Any?)`。后者应传入 Map。 |
 | 回调与附件 | 通过 `push(eventName, SalesmartlyCallback { ... })` 注册根包回调。`sendAttachment` 接收 `com.salesmartly.chatwidget.api.SalesmartlyAttachmentType` 和根包的 `SalesmartlyCallback`。 |
+| 闭窗发送 | 两个闭窗方法也可从根包调用。附件类型来自 `com.salesmartly.chatwidget.api`。使用根包的 `push("onQuickSendResult", SalesmartlyCallback { ... })` 注册结果监听。 |
 | Compose 与运行时 | 根包的 `SalesmartlyChatHost(modifier: Modifier = Modifier)` 自行读取运行时。需要 `runtime()` 或 `resetRuntime()` 时使用 `com.salesmartly.chatwidget.api.SalesmartlyChat`。 |
