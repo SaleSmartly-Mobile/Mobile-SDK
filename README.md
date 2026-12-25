@@ -6,27 +6,37 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 
 ## Android
 
-- 本次发布 SDK `1.5.0`（2026-12-24，minSdk `23`）。Demo 源码使用 `1.5.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
+- 本次发布 SDK `1.6.0`（2026-12-25，minSdk `23`）。Demo 源码使用 `1.6.0`，公开 Demo APK `1.0.0` 使用 SDK `1.0.3`。
 - [Android 接入说明](android/README.md)
 - [Android API 参考](docs/android-api.md)
 - [下载 Demo APK](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/8a57a19f19abe8ee72feb471004217c38ef4ba19/android/demo/salesmartly-chat-android-demo-v1.0.0.apk)
-- [下载 SDK 1.5.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.aar)
+- [下载 SDK 1.6.0 AAR](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/edbb5f1a80b7bf0001d625cb634303f11d94ac82/android/sdk/salesmartly-chatwidget-sdk-v1.6.0.aar)
 - [查看 Android Demo 源码](android/demo/demo-source)
 
 ## iOS
 
-- 本次发布 SDK `1.5.0`（2026-12-24，iOS 15.0+）。Demo 源码使用 `1.5.0`。
-- SDK 不提供默认聊天入口或 Launcher；宿主需使用自定义按钮调用 `SalesmartlyChat.openChat()` 打开聊天
+- 本次发布 SDK `1.6.0`（2026-12-25，iOS 15.0+）。Demo 源码使用 `1.6.0`。
+- 聊天入口由宿主提供。普通聊天可调用 `SalesmartlyChat.openChat()`，快捷发送在前台宿主已挂载时自动进入聊天页。
 - [iOS 接入说明](ios/README.md)
 - [CocoaPods 安装](ios/README.md#cocoapods)
 - [iOS API 参考](docs/ios-api.md)
 - SwiftPM 仓库地址：`https://github.com/SaleSmartly-Mobile/Mobile-SDK`
-- [下载 SDK 1.5.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/ios/sdk/salesmartly-chat-ios-sdk-v1.5.0.zip)
+- [下载 SDK 1.6.0 ZIP](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/edbb5f1a80b7bf0001d625cb634303f11d94ac82/ios/sdk/salesmartly-chat-ios-sdk-v1.6.0.zip)
 - [查看 iOS Demo 源码](ios/demo/demo-source)
 
-## 2026-12-24 · 1.5.0 闭窗发送文字和附件
+## 2026-12-25 · 1.6.0 快捷发送与留资
 
-用户可以在 App 的反馈页提交说明和附件，无需打开聊天。宿主调用 `sendTextMessageWithoutOpening` 发送非空文字，调用 `sendAttachmentWithoutOpening` 发送单件本地图片、PDF 或已确认脱敏的日志。发送不会打开留资页，也不会改变未读数。原有 `sendAttachment` 仍会打开聊天。
+**升级提醒**　`sendTextMessageWithoutOpening` 和 `sendAttachmentWithoutOpening` 保留 1.5.0 的名称、签名和返回值。**从 1.6.0 起，有效调用会自动进入聊天页并按正常流程标记已读，未读数可能变化。** 请在用户明确确认后调用。
+
+请先在前台挂载 Android 或 iOS 聊天宿主。未挂载或在后台时，符合输入要求的请求会收到 `ignored`。聊天窗口关闭时无需先调用 `openChat()`。已打开时会复用当前窗口，从首页直达聊天页并保留输入草稿。
+
+可发送非空文字、JPG/JPEG/PNG 图片、PDF，以及用户确认过的脱敏日志（.log、.txt、.zip）。附件必须是已授权的本地文件，单件非空且不超过 20 MiB。
+
+启用离线留资时，SDK 先确认客服在线状态。需要聊前调查或离线留资时，多条请求共用一张表单。服务端确认有效资料后，SDK 才会逐条复查访客、会话和权限，依次发起发送。确认前不会申请附件上传凭证、上传文件或发送用户内容。资料消息有独立的标识和回执。
+
+留资失败时保留输入，可在原表单重试，无需再次调用发送方法。空表不能放行。取消、跳过、关窗、切换访客或销毁 SDK 后，尚在等待的请求不会在重开时补发。已提交的消息可能仍会送达。
+
+**如何接收结果**
 
 1. 在发送前注册 `onQuickSendResult`。立即拒绝时，回调可能先于发送方法返回。
 2. 用每次调用返回的 `c_m_id` 关联结果。即使文件同名或消息乱序返回，每个标识也只有一次最终结果。
@@ -36,9 +46,15 @@ SaleSmartly 移动端 SDK 发布仓库，用于存放 Android / iOS SDK 发布�
 {"c_m_id":"e46c6f04-39fb-4dd4-a856-7283acdd31ba","status":"success"}
 ```
 
-[Android 接入示例](android/README.md#闭窗发送) · [iOS 接入示例](ios/README.md#闭窗发送)
+[Android 接入示例](android/README.md#快捷发送) · [iOS 接入示例](ios/README.md#快捷发送)
 
-Android 通过 719 项 JVM 单测，iOS 通过 348 项 SwiftPM 单测。两端发布包均已用于构建分发 Demo 和编译上述示例。发送与回执使用隔离测试数据验证，未向线上会话发送消息。
+Android 通过 732 项 JVM 测试，iOS 通过 361 项 SwiftPM 测试。两端分发 Demo 与下方接入指南的快捷发送示例均已用发布包编译。使用模拟器和隔离服务验证留资、已读、同名附件、乱序回执和超时，未向生产会话发送消息。
+
+[Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/edbb5f1a80b7bf0001d625cb634303f11d94ac82/android/sdk/salesmartly-chatwidget-sdk-v1.6.0.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/edbb5f1a80b7bf0001d625cb634303f11d94ac82/ios/sdk/salesmartly-chat-ios-sdk-v1.6.0.manifest.json)
+
+## 2026-12-24 · 1.5.0 历史版本
+
+1.5.0 引入上述两个方法，当时调用保持聊天窗口关闭且不改变未读数。该行为仅适用于 1.5.0。升级到 1.6.0 前，请核对调用时机、宿主挂载和已读提示。
 
 [Android 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/android/sdk/salesmartly-chatwidget-sdk-v1.5.0.manifest.json) · [iOS 校验清单](https://raw.githubusercontent.com/SaleSmartly-Mobile/Mobile-SDK/066b7fbfa1ceb0d8b2e5583edebb6fc718359e3f/ios/sdk/salesmartly-chat-ios-sdk-v1.5.0.manifest.json)
 
@@ -187,10 +203,12 @@ android/
     salesmartly-chatwidget-sdk-v1.3.0.aar
     salesmartly-chatwidget-sdk-v1.4.0.aar
     salesmartly-chatwidget-sdk-v1.5.0.aar
+    salesmartly-chatwidget-sdk-v1.6.0.aar
     salesmartly-chatwidget-sdk-v1.1.2.manifest.json
     salesmartly-chatwidget-sdk-v1.3.0.manifest.json
     salesmartly-chatwidget-sdk-v1.4.0.manifest.json
     salesmartly-chatwidget-sdk-v1.5.0.manifest.json
+    salesmartly-chatwidget-sdk-v1.6.0.manifest.json
 ios/
   README.md
   demo/
@@ -220,12 +238,15 @@ ios/
     salesmartly-chat-ios-sdk-v1.3.0.zip
     salesmartly-chat-ios-sdk-v1.4.0.zip
     salesmartly-chat-ios-sdk-v1.5.0.zip
+    salesmartly-chat-ios-sdk-v1.6.0.zip
     salesmartly-chat-ios-sdk-v1.1.2.manifest.json
     salesmartly-chat-ios-sdk-v1.3.0.manifest.json
     salesmartly-chat-ios-sdk-v1.4.0.manifest.json
     salesmartly-chat-ios-sdk-v1.5.0.manifest.json
+    salesmartly-chat-ios-sdk-v1.6.0.manifest.json
     SalesmartlyChat-1.1.2.podspec
     SalesmartlyChat-1.3.0.podspec
     SalesmartlyChat-1.4.0.podspec
     SalesmartlyChat-1.5.0.podspec
+    SalesmartlyChat-1.6.0.podspec
 ```
